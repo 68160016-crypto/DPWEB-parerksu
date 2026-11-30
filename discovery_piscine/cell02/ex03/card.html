@@ -2,27 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Profile Card</title>
+    <title>Profile card</title>
     <link rel="stylesheet" href="card.css">
 </head>
 <body>
     <div class="card">
-        <h2 class="header">User Profile Card</h2>
-        <table class="info-table">
-            <tr><td><img src="https://i.pravatar.cc/300" alt="Profile" class="profile-img"></td></tr>
-            <tr><td class="login">your_login</td></tr>
-            <tr><td class="desc">Level 42, Developer</td></tr>
-            <tr><td class="campus">42 Bangkok</td></tr>
-            <tr>
-                <td class="socials">
-                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub"></a>
-                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"></a>
-                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
-                </td>
-            </tr>
+        <header>My Profile</header>
+        <table>
+            <tr><td><img class="avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%232c3e50'/%3E%3Ccircle cx='60' cy='46' r='22' fill='white'/%3E%3Cpath d='M18 120 C18 82 102 82 102 120 Z' fill='white'/%3E%3C/svg%3E" alt="avatar"></td></tr>
+            <tr><td class="login">YOUR_LOGIN</td></tr>
+            <tr><td class="desc">Curious web learner</td></tr>
+            <tr><td>
+                <a href="#"><img class="social" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2324292f'/%3E%3Ctext x='20' y='26' font-size='15' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3EGH%3C/text%3E%3C/svg%3E" alt="GitHub"></a>
+                <a href="#"><img class="social" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%231877f2'/%3E%3Ctext x='21' y='30' font-size='26' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3Ef%3C/text%3E%3C/svg%3E" alt="Facebook"></a>
+                <a href="#"><img class="social" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230a66c2'/%3E%3Ctext x='20' y='28' font-size='20' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3Ein%3C/text%3E%3C/svg%3E" alt="LinkedIn"></a>
+            </td></tr>
+            <tr><td><button>Contact</button></td></tr>
         </table>
-        <a href="mailto:example@42.fr" class="contact-btn">Contact</a>
     </div>
 </body>
 </html>

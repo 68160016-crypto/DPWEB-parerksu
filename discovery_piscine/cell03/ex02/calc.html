@@ -2,21 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>It's over 9000</title>
+    <title>Calculator</title>
     <link rel="stylesheet" href="calc.css">
 </head>
 <body>
-    <form id="calcForm">
-        <input type="text" id="left" placeholder="Left number">
-        <select id="operator">
-            <option value="+">+</option>
-            <option value="-">-</option>
-            <option value="*">*</option>
-            <option value="/">/</option>
-            <option value="%">%</option>
+    <form id="calc">
+        <input type="text" id="left">
+        <select id="op">
+            <option>+</option>
+            <option>-</option>
+            <option>*</option>
+            <option>/</option>
+            <option>%</option>
         </select>
-        <input type="text" id="right" placeholder="Right number">
+        <input type="text" id="right">
         <input type="submit" value="Try me!">
     </form>
     <script src="calc.js"></script>

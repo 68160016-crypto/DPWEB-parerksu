@@ -1,23 +1,26 @@
-const balloon = document.getElementById('balloon');
-const colors = ['red', 'green', 'blue'];
-let colorIndex = 0;
-let size = 200;
+var balloon = document.getElementById("balloon");
+var colors = ["red", "green", "blue"];
+var idx = 0;
+var size = 200;
 
-function updateBalloon() {
-    balloon.style.width = size + 'px';
-    balloon.style.height = size + 'px';
-    balloon.style.backgroundColor = colors[colorIndex];
+function render() {
+    balloon.style.width = size + "px";
+    balloon.style.height = size + "px";
+    balloon.style.backgroundColor = colors[idx];
 }
 
-balloon.addEventListener('click', function () {
+balloon.addEventListener("click", function () {
     size += 10;
-    if (size > 420) size = 200;
-    colorIndex = (colorIndex + 1) % colors.length;
-    updateBalloon();
+    idx = (idx + 1) % 3;
+    if (size > 420) {
+        size = 200;
+        idx = 0;
+    }
+    render();
 });
 
-balloon.addEventListener('mouseleave', function () {
-    if (size > 200) size -= 5;
-    colorIndex = (colorIndex - 1 + colors.length) % colors.length;
-    updateBalloon();
+balloon.addEventListener("mouseleave", function () {
+    size = Math.max(200, size - 5);
+    idx = (idx + 2) % 3;
+    render();
 });

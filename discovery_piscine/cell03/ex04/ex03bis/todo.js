@@ -1,33 +1,29 @@
-$(document).ready(function () {
-    function saveCookies() {
-        const todos = [];
-        $('#ft_list div').each(function () {
-            todos.push($(this).text());
-        });
-        document.cookie = "todos=" + encodeURIComponent(JSON.stringify(todos)) + "; path=/; max-age=31536000";
-    }
+var $list = $("#ft_list");
 
-    function createTodoElement(text, save = true) {
-        const $div = $('<div></div>').text(text).on('click', function () {
-            if (confirm('Do you want to remove this TO DO?')) {
-                $(this).remove();
-                saveCookies();
-            }
-        });
-        $('#ft_list').prepend($div);
-        if (save) saveCookies();
-    }
+function saveCookie() {
+    var items = $list.children().map(function () { return $(this).text(); }).get();
+    var expires = new Date(Date.now() + 365 * 24 * 3600 * 1000).toUTCString();
+    document.cookie = "todo=" + encodeURIComponent(JSON.stringify(items)) + "; expires=" + expires + "; path=/";
+}
 
-    $('#newBtn').on('click', function () {
-        const text = prompt('Enter a new TO DO:');
-        if (text && text.trim() !== '') createTodoElement(text.trim(), true);
+function addTodo(text, save) {
+    var $div = $("<div>").text(text).click(function () {
+        if (confirm("Do you want to remove this to-do?")) {
+            $(this).remove();
+            saveCookie();
+        }
     });
+    $list.prepend($div);
+    if (save) saveCookie();
+}
 
-    const match = document.cookie.match(/(?:^|; )todos=([^;]*)/);
-    if (match) {
-        try {
-            const todos = JSON.parse(decodeURIComponent(match[1]));
-            for (let i = todos.length - 1; i >= 0; i--) createTodoElement(todos[i], false);
-        } catch (e) {}
-    }
+var m = document.cookie.match(/(?:^|; )todo=([^;]*)/);
+if (m) {
+    var items = JSON.parse(decodeURIComponent(m[1]));
+    for (var i = items.length - 1; i >= 0; i--) addTodo(items[i], false);
+}
+
+$("#new").click(function () {
+    var text = prompt("New TO DO:");
+    if (text && text.trim() !== "") addTodo(text.trim(), true);
 });

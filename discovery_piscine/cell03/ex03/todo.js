@@ -1,38 +1,39 @@
-const ftList = document.getElementById('ft_list');
-const newBtn = document.getElementById('newBtn');
+var list = document.getElementById("ft_list");
 
-function saveCookies() {
-    const todos = [];
-    for (let i = 0; i < ftList.children.length; i++) {
-        todos.push(ftList.children[i].textContent);
+function saveCookie() {
+    var items = [];
+    for (var i = 0; i < list.children.length; i++) {
+        items.push(list.children[i].textContent);
     }
-    document.cookie = "todos=" + encodeURIComponent(JSON.stringify(todos)) + "; path=/; max-age=31536000";
+    var expires = new Date(Date.now() + 365 * 24 * 3600 * 1000).toUTCString();
+    document.cookie = "todo=" + encodeURIComponent(JSON.stringify(items)) + "; expires=" + expires + "; path=/";
 }
 
-function createTodoElement(text, save = true) {
-    const div = document.createElement('div');
+function addTodo(text, save) {
+    var div = document.createElement("div");
     div.textContent = text;
-    div.addEventListener('click', function () {
-        if (confirm('Do you want to remove this TO DO?')) {
-            div.remove();
-            saveCookies();
+    div.addEventListener("click", function () {
+        if (confirm("Do you want to remove this to-do?")) {
+            list.removeChild(div);
+            saveCookie();
         }
     });
-    ftList.prepend(div);
-    if (save) saveCookies();
+    list.insertBefore(div, list.firstChild);
+    if (save) saveCookie();
 }
 
-newBtn.addEventListener('click', function () {
-    const text = prompt('Enter a new TO DO:');
-    if (text && text.trim() !== '') createTodoElement(text.trim(), true);
+function loadCookie() {
+    var m = document.cookie.match(/(?:^|; )todo=([^;]*)/);
+    if (!m) return;
+    var items = JSON.parse(decodeURIComponent(m[1]));
+    for (var i = items.length - 1; i >= 0; i--) {   // ย้อนกลับเพื่อให้ลำดับเดิมคงอยู่
+        addTodo(items[i], false);
+    }
+}
+
+document.getElementById("new").addEventListener("click", function () {
+    var text = prompt("New TO DO:");
+    if (text && text.trim() !== "") addTodo(text.trim(), true);
 });
 
-window.onload = function () {
-    const match = document.cookie.match(/(?:^|; )todos=([^;]*)/);
-    if (match) {
-        try {
-            const todos = JSON.parse(decodeURIComponent(match[1]));
-            for (let i = todos.length - 1; i >= 0; i--) createTodoElement(todos[i], false);
-        } catch (e) {}
-    }
-};
+loadCookie();

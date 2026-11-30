@@ -1,24 +1,12 @@
-$(document).ready(function () {
-    const colors = ['red', 'green', 'blue'];
-    let colorIndex = 0;
-    let size = 200;
-
-    function updateBalloon() {
-        $('#balloon').css({
-            width: size + 'px',
-            height: size + 'px',
-            'background-color': colors[colorIndex]
-        });
-    }
-
-    $('#balloon').on('click', function () {
-        size += 10;
-        if (size > 420) size = 200;
-        colorIndex = (colorIndex + 1) % colors.length;
-        updateBalloon();
-    }).on('mouseleave', function () {
-        if (size > 200) size -= 5;
-        colorIndex = (colorIndex - 1 + colors.length) % colors.length;
-        updateBalloon();
-    });
+var colors = ["red", "green", "blue"], idx = 0, size = 200;
+function render() {
+    $("#balloon").css({ width: size, height: size, "background-color": colors[idx] });
+}
+$("#balloon").click(function () {
+    size += 10; idx = (idx + 1) % 3;
+    if (size > 420) { size = 200; idx = 0; }
+    render();
+}).mouseleave(function () {
+    size = Math.max(200, size - 5); idx = (idx + 2) % 3;
+    render();
 });

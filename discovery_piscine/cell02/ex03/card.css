@@ -1,12 +1,10 @@
-body { font-family: Arial, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-.card { background-color: #fff; width: 300px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); text-align: center; border-radius: 8px; overflow: hidden; }
-.header { margin: 15px 0; font-size: 22px; }
-.info-table { width: 100%; border-collapse: collapse; border: none; }
-.info-table td { border: none; padding: 6px 0; }
-.profile-img { width: 100%; height: 220px; object-fit: cover; }
-.login { font-size: 24px; font-weight: bold; color: #222; }
-.desc { color: #777; font-size: 16px; }
-.campus { font-size: 14px; color: #333; }
-.socials img { width: 24px; height: 24px; margin: 8px 6px; }
-.contact-btn { display: block; width: 100%; padding: 12px 0; background-color: #000; color: #fff; text-decoration: none; font-size: 18px; margin-top: 10px; }
-.contact-btn:hover { background-color: #333; }
+body { background: #e9eef3; font-family: Arial, sans-serif; display: flex; justify-content: center; padding-top: 40px; }
+.card { width: 280px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+header { background: #2c3e50; color: #fff; padding: 14px; text-align: center; font-size: 1.2em; }
+table { width: 100%; border: none; border-collapse: collapse; text-align: center; }
+td { border: none; padding: 8px; }
+.avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; }
+.login { font-weight: bold; font-size: 1.2em; }
+.desc { color: #777; }
+.social { width: 28px; height: 28px; margin: 0 4px; }
+button { background: #2c3e50; color: #fff; border: none; padding: 10px 28px; border-radius: 20px; cursor: pointer; }
