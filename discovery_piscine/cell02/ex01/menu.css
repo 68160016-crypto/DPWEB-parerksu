@@ -8,5 +8,4 @@ body { font-family: Georgia, serif; background: #f4ecd8; display: flex; justify-
 .fillings li a { display: block; padding: 12px; text-align: center; text-decoration: none; color: #333; font-weight: bold; }
 .ham a { background: #f4a6a6; }
 .cheese a { background: #ffd84d; }
-.salad a { background: #8fd16a; }
 .fillings li a:hover { filter: brightness(1.1); letter-spacing: 1px; }

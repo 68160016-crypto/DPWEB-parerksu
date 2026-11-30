@@ -26,7 +26,7 @@ function loadCookie() {
     var m = document.cookie.match(/(?:^|; )todo=([^;]*)/);
     if (!m) return;
     var items = JSON.parse(decodeURIComponent(m[1]));
-    for (var i = items.length - 1; i >= 0; i--) {   // ย้อนกลับเพื่อให้ลำดับเดิมคงอยู่
+    for (var i = items.length - 1; i >= 0; i--) {
         addTodo(items[i], false);
     }
 }
