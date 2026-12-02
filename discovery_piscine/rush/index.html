@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMITL Freshy Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="navbar">
+        <a class="brand" href="#home">KMITL Freshy Guide</a>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#places">Places</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#tips">Tips</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button id="theme" type="button">Dark mode</button>
+    </nav>
+
+    <header id="home">
+        <h1>Welcome to KMITL</h1>
+        <p>Your first-week guide to King Mongkut's Institute of Technology Ladkrabang.</p>
+        <svg viewBox="0 0 400 160" role="img" aria-label="Illustration of a campus building">
+            <rect width="400" height="160" fill="#f6b26b"/>
+            <circle cx="330" cy="40" r="22" fill="#fff2cc"/>
+            <rect x="80" y="70" width="240" height="90" fill="#7f1d1d"/>
+            <polygon points="60,70 200,20 340,70" fill="#b45309"/>
+            <rect x="185" y="105" width="30" height="55" fill="#fff2cc"/>
+            <rect x="105" y="90" width="30" height="30" fill="#fff2cc"/>
+            <rect x="265" y="90" width="30" height="30" fill="#fff2cc"/>
+        </svg>
+        <a class="cta" href="#places">Explore the campus</a>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About the campus</h2>
+            <p>KMITL is in Ladkrabang, Bangkok, and is known for engineering, architecture and information technology. Students come from all over Thailand to study here.</p>
+            <div class="stats">
+                <div><strong data-count="1960">0</strong><span>Founded</span></div>
+                <div><strong data-count="12">0</strong><span>Faculties and colleges</span></div>
+                <div><strong data-count="30">0</strong><span>Minutes to the airport</span></div>
+            </div>
+            <button type="button" id="more-btn">Show more</button>
+            <p id="more" hidden>The campus is close to Suvarnabhumi Airport. It is also home to 42 Bangkok, where you learn by building projects with your peers.</p>
+        </section>
+
+        <section id="places">
+            <h2>Places to know</h2>
+            <div class="filters">
+                <button type="button" data-filter="all" class="active">All</button>
+                <button type="button" data-filter="study">Study</button>
+                <button type="button" data-filter="food">Food</button>
+                <button type="button" data-filter="fun">Fun</button>
+            </div>
+            <div class="cards">
+                <article data-type="study"><h3>Library</h3><p>A quiet place to study and borrow books.</p></article>
+                <article data-type="food"><h3>Canteen</h3><p>Cheap and tasty food between classes.</p></article>
+                <article data-type="study"><h3>42 Bangkok</h3><p>The coding school where the Piscine takes place.</p></article>
+                <article data-type="fun"><h3>Sports field</h3><p>Football, jogging and sunset views.</p></article>
+                <article data-type="food"><h3>Coffee corner</h3><p>The best spot to wait for your next class.</p></article>
+                <article data-type="fun"><h3>Student clubs</h3><p>Music, photography, robotics and much more.</p></article>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Gallery</h2>
+            <div class="slider">
+                <button type="button" id="prev" aria-label="Previous">&#10094;</button>
+                <figure>
+                    <svg id="slide" viewBox="0 0 400 200" role="img" aria-label="Slide"></svg>
+                    <figcaption id="caption"></figcaption>
+                </figure>
+                <button type="button" id="next" aria-label="Next">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="tips">
+            <h2>Tips for freshmen</h2>
+            <details open><summary>Before classes start</summary><p>Plan your schedule and find your classrooms in advance.</p></details>
+            <details><summary>Making friends</summary><p>Join a club and talk to your classmates in the first week.</p></details>
+            <details><summary>Studying well</summary><p>Keep a notebook for every subject and ask seniors for advice.</p></details>
+        </section>
+
+        <section id="quiz">
+            <h2>Quick quiz</h2>
+            <p id="question"></p>
+            <div class="answers" id="answers"></div>
+            <p id="result" aria-live="polite"></p>
+            <button type="button" id="restart" hidden>Play again</button>
+        </section>
+
+        <section id="contact">
+            <h2>Say hello</h2>
+            <form id="form">
+                <label for="name">Your name</label>
+                <input id="name" type="text" required>
+                <label for="msg">Your message</label>
+                <textarea id="msg" rows="3" required></textarea>
+                <button type="submit">Send</button>
+            </form>
+            <p id="thanks" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer><p>Made by two Discovery Piscine students, 42 Bangkok.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
