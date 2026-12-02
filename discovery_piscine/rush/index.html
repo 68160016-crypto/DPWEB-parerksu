@@ -1,112 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KMITL Freshy Guide</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Steps - Self-Defense Basics</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav id="navbar">
-        <a class="brand" href="#home">KMITL Freshy Guide</a>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#places">Places</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#tips">Tips</a></li>
-            <li><a href="#quiz">Quiz</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button id="theme" type="button">Dark mode</button>
-    </nav>
-
-    <header id="home">
-        <h1>Welcome to KMITL</h1>
-        <p>Your first-week guide to King Mongkut's Institute of Technology Ladkrabang.</p>
-        <svg viewBox="0 0 400 160" role="img" aria-label="Illustration of a campus building">
-            <rect width="400" height="160" fill="#f6b26b"/>
-            <circle cx="330" cy="40" r="22" fill="#fff2cc"/>
-            <rect x="80" y="70" width="240" height="90" fill="#7f1d1d"/>
-            <polygon points="60,70 200,20 340,70" fill="#b45309"/>
-            <rect x="185" y="105" width="30" height="55" fill="#fff2cc"/>
-            <rect x="105" y="90" width="30" height="30" fill="#fff2cc"/>
-            <rect x="265" y="90" width="30" height="30" fill="#fff2cc"/>
-        </svg>
-        <a class="cta" href="#places">Explore the campus</a>
-    </header>
-
-    <main>
-        <section id="about">
-            <h2>About the campus</h2>
-            <p>KMITL is in Ladkrabang, Bangkok, and is known for engineering, architecture and information technology. Students come from all over Thailand to study here.</p>
-            <div class="stats">
-                <div><strong data-count="1960">0</strong><span>Founded</span></div>
-                <div><strong data-count="12">0</strong><span>Faculties and colleges</span></div>
-                <div><strong data-count="30">0</strong><span>Minutes to the airport</span></div>
-            </div>
-            <button type="button" id="more-btn">Show more</button>
-            <p id="more" hidden>The campus is close to Suvarnabhumi Airport. It is also home to 42 Bangkok, where you learn by building projects with your peers.</p>
-        </section>
-
-        <section id="places">
-            <h2>Places to know</h2>
-            <div class="filters">
-                <button type="button" data-filter="all" class="active">All</button>
-                <button type="button" data-filter="study">Study</button>
-                <button type="button" data-filter="food">Food</button>
-                <button type="button" data-filter="fun">Fun</button>
-            </div>
-            <div class="cards">
-                <article data-type="study"><h3>Library</h3><p>A quiet place to study and borrow books.</p></article>
-                <article data-type="food"><h3>Canteen</h3><p>Cheap and tasty food between classes.</p></article>
-                <article data-type="study"><h3>42 Bangkok</h3><p>The coding school where the Piscine takes place.</p></article>
-                <article data-type="fun"><h3>Sports field</h3><p>Football, jogging and sunset views.</p></article>
-                <article data-type="food"><h3>Coffee corner</h3><p>The best spot to wait for your next class.</p></article>
-                <article data-type="fun"><h3>Student clubs</h3><p>Music, photography, robotics and much more.</p></article>
-            </div>
-        </section>
-
-        <section id="gallery">
-            <h2>Gallery</h2>
-            <div class="slider">
-                <button type="button" id="prev" aria-label="Previous">&#10094;</button>
-                <figure>
-                    <svg id="slide" viewBox="0 0 400 200" role="img" aria-label="Slide"></svg>
-                    <figcaption id="caption"></figcaption>
-                </figure>
-                <button type="button" id="next" aria-label="Next">&#10095;</button>
-            </div>
-        </section>
-
-        <section id="tips">
-            <h2>Tips for freshmen</h2>
-            <details open><summary>Before classes start</summary><p>Plan your schedule and find your classrooms in advance.</p></details>
-            <details><summary>Making friends</summary><p>Join a club and talk to your classmates in the first week.</p></details>
-            <details><summary>Studying well</summary><p>Keep a notebook for every subject and ask seniors for advice.</p></details>
-        </section>
-
-        <section id="quiz">
-            <h2>Quick quiz</h2>
-            <p id="question"></p>
-            <div class="answers" id="answers"></div>
-            <p id="result" aria-live="polite"></p>
-            <button type="button" id="restart" hidden>Play again</button>
-        </section>
-
-        <section id="contact">
-            <h2>Say hello</h2>
-            <form id="form">
-                <label for="name">Your name</label>
-                <input id="name" type="text" required>
-                <label for="msg">Your message</label>
-                <textarea id="msg" rows="3" required></textarea>
-                <button type="submit">Send</button>
-            </form>
-            <p id="thanks" aria-live="polite"></p>
-        </section>
-    </main>
-
-    <footer><p>Made by a Discovery Piscine student, 42 Bangkok.</p></footer>
-    <script src="script.js"></script>
+<nav>
+  <a class="logo" href="#home">🛡️ Safe Steps</a>
+  <div class="links"><a href="#skills">Skills</a><a href="#emergency">Emergency</a><a href="#quiz">Quiz</a></div>
+  <button id="theme" aria-label="Toggle dark mode">🌙</button>
+</nav>
+<header id="home">
+  <div>
+    <h1>Safe Steps</h1>
+    <p>Self-defense is not about fighting. It is about noticing danger early, creating distance, and getting to safety. Learn the basics that anyone can use.</p>
+    <a class="btn" href="#skills">Learn the basics</a>
+  </div>
+  <img src="images/hero.svg" alt="Illustration of a shield with a check mark">
+</header>
+<main>
+<section id="skills">
+  <h2>Core skills</h2>
+  <div class="filters">
+    <button class="active" data-f="all">All</button><button data-f="aware">Awareness</button><button data-f="verbal">Voice</button><button data-f="escape">Escape</button>
+  </div>
+  <div class="grid">
+    <article class="card" data-cat="aware"><h3>Stay aware</h3><p>Keep your head up and your phone down. Use only one earbud when walking alone.</p><button class="more">Show tip</button><p class="tip" hidden>Look around when you enter a lift, car park or side street. Know where the exits are.</p></article>
+    <article class="card" data-cat="aware"><h3>Trust your instincts</h3><p>If a person or place feels wrong, you do not need a reason to leave.</p><button class="more">Show tip</button><p class="tip" hidden>Cross the street, enter a shop, or call a friend. Acting early is the best defense.</p></article>
+    <article class="card" data-cat="aware"><h3>Choose safe routes</h3><p>Prefer well-lit, busy roads, even if they are a little longer.</p><button class="more">Show tip</button><p class="tip" hidden>Share your live location with someone you trust when you travel late at night.</p></article>
+    <article class="card" data-cat="verbal"><h3>Use a loud, firm voice</h3><p>Shout "Stop!" or "Back off!" Noise draws attention and shows you will not be an easy target.</p><button class="more">Show tip</button><p class="tip" hidden>Raise your open hands in front of your chest. It looks calm, but it protects your space.</p></article>
+    <article class="card" data-cat="verbal"><h3>Set clear boundaries</h3><p>Say "No" clearly and do not over-explain. You never owe a stranger politeness.</p><button class="more">Show tip</button><p class="tip" hidden>Keep eye contact, keep your voice steady, and keep moving toward people.</p></article>
+    <article class="card" data-cat="escape"><h3>Escape a wrist grab</h3><p>Turn your wrist toward the gap between their thumb and fingers, pull out fast, then run.</p><button class="more">Show tip</button><p class="tip" hidden>The goal is never to win a fight. Break free, run to a busy place, and call for help.</p></article>
+    <article class="card" data-cat="escape"><h3>Run to people</h3><p>Head to a shop, a security guard, a taxi stand or a crowd.</p><button class="more">Show tip</button><p class="tip" hidden>A personal alarm on your keys can make a lot of noise and give you time to leave.</p></article>
+  </div>
+</section>
+<section id="emergency">
+  <h2>Emergency numbers (Thailand)</h2>
+  <div class="grid">
+    <article class="card"><h3>191</h3><p>Police</p></article>
+    <article class="card"><h3>1669</h3><p>Medical emergency</p></article>
+    <article class="card"><h3>1155</h3><p>Tourist police</p></article>
+  </div>
+  <p class="note">After any incident: get to a safe place, call for help, and tell someone you trust. It is never your fault.</p>
+</section>
+<section id="quiz">
+  <h2>Quick quiz</h2>
+  <div id="quiz-box" class="card"></div>
+</section>
+</main>
+<footer>Made for the 42 Bangkok Discovery Piscine Rush · General safety information only</footer>
+<script src="script.js"></script>
 </body>
 </html>
